@@ -41,7 +41,7 @@ def discover_ids(language: str, year: int, api_key: str) -> list[int]:
         )
         ids += [movie["id"] for movie in data["results"]]
         if page >= min(data["total_pages"], 500):
-            return ids
+            return list(dict.fromkeys(ids))
         page += 1
         time.sleep(0.05)
 

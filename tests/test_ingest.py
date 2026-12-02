@@ -32,3 +32,12 @@ def test_ingest_downloads_only_new_films(monkeypatch, tmp_path):
     assert added == 1
     lines = (tmp_path / "movies_hi_2023_run1.jsonl").read_text(encoding="utf-8").splitlines()
     assert [json.loads(line)["payload"]["id"] for line in lines] == [3]
+
+def test_discover_ids_removes_duplicates_across_pages(monkeypatch):
+    pages = {
+        1: {"results": [{"id": 1}, {"id": 2}], "total_pages": 2},
+        2: {"results": [{"id": 2}, {"id": 3}], "total_pages": 2},
+    }
+    monkeypatch.setattr(ingest_tmdb, "get", lambda path, params, key: pages[params["page"]])
+    monkeypatch.setattr(ingest_tmdb.time, "sleep", lambda s: None)
+    assert ingest_tmdb.discover_ids("hi", 2025, "fake") == [1, 2, 3]
