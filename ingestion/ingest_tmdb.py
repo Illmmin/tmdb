@@ -3,7 +3,7 @@ import json
 import os
 import sys
 import time
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 import requests
@@ -61,7 +61,7 @@ def ingest(
         print(f"[rien de nouveau] {language} {year}")
         return 0
 
-    ingested_at = datetime.now(timezone.utc).isoformat()
+    ingested_at = datetime.now(UTC).isoformat()
     out = RAW_DIR / f"movies_{language}_{year}_{run_id}.jsonl"
     tmp = out.with_suffix(".tmp")
     with tmp.open("w", encoding="utf-8") as f:
@@ -87,7 +87,7 @@ def main() -> None:
 
     RAW_DIR.mkdir(parents=True, exist_ok=True)
     known_ids = load_known_ids(RAW_DIR)
-    run_id = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    run_id = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
     print(f"{len(known_ids)} films déjà connus")
 
     total = 0
