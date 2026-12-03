@@ -1,0 +1,9 @@
+name: tmdb
+version: "1.0.0"
+profile: tmdb
+model-paths: ["models"]
+
+models:
+  tmdb:
+    staging:
+      +materialized: view
