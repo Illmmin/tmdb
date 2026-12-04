@@ -7,3 +7,5 @@ models:
   tmdb:
     staging:
       +materialized: view
+    marts:
+      +materialized: table

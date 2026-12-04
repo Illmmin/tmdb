@@ -1,0 +1,17 @@
+version: 2
+
+models:
+  - name: dim_movies
+    description: "Une ligne par film, prête à être consommée (chatbot, analyses)."
+    columns:
+      - name: movie_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: mart_language_year_stats
+    description: "Statistiques par langue d'origine et année de sortie."
+    columns:
+      - name: movie_count
+        data_tests:
+          - not_null
