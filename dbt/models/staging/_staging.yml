@@ -22,3 +22,17 @@ models:
       - name: ingested_at
         data_tests:
           - not_null
+  
+  - name: stg_movie_genres
+    description: "Un couple (film, genre) par ligne, extrait de la liste JSON des genres."
+    columns:
+      - name: movie_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_movies')
+                field: movie_id
+      - name: genre_name
+        data_tests:
+          - not_null
