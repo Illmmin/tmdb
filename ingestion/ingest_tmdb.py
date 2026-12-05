@@ -21,7 +21,7 @@ def get(path: str, params: dict, api_key: str, retries: int = 5) -> dict:
         if resp.status_code in (429, 500, 502, 503, 504):
             time.sleep(2**attempt)
             continue
-        resp.raise_for_status()
+        raise requests.HTTPError(f"HTTP {resp.status_code} sur {path}", response=resp)
     raise RuntimeError(f"Echec après {retries} essais : {path}")
 
 def discover_ids(language: str, year: int, api_key: str) -> list[int]:
