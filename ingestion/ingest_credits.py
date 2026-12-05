@@ -3,9 +3,10 @@ import json
 import os
 import sys
 import time
-import requests
 from datetime import UTC, datetime
 from pathlib import Path
+
+import requests
 
 from ingestion import ingest_tmdb
 
