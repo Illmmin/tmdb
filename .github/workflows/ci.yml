@@ -16,3 +16,11 @@ jobs:
       - run: pip install -r requirements-dev.txt
       - run: ruff check .
       - run: python -m pytest
+      - name: Charger l'échantillon dans DuckDB
+        run: |
+          mkdir -p data/raw
+          cp tests/fixtures/raw/*.jsonl data/raw/
+          python -m ingestion.load_raw
+      - name: dbt build (modèles et tests)
+        working-directory: dbt
+        run: dbt build --profiles-dir .
