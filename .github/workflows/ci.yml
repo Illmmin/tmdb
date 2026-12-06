@@ -18,9 +18,11 @@ jobs:
       - run: python -m pytest
       - name: Charger l'échantillon dans DuckDB
         run: |
-          mkdir -p data/raw
+          mkdir -p data/raw data/raw_credits
           cp tests/fixtures/raw/*.jsonl data/raw/
+          cp tests/fixtures/raw_credits/*.jsonl data/raw_credits/
           python -m ingestion.load_raw
+          python -m ingestion.load_credits
       - name: dbt build (modèles et tests)
         working-directory: dbt
         run: dbt build --profiles-dir .

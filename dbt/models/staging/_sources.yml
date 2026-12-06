@@ -5,3 +5,4 @@ sources:
     schema: raw
     tables:
       - name: movies
+      - name: movie_credits
