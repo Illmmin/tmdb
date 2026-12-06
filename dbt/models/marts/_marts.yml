@@ -24,3 +24,15 @@ models:
         data_tests:
           - unique
           - not_null
+
+  
+  - name: mart_movie_documents
+    description: "Un texte par film (titre, genres, réalisateur, casting, mots-clés, synopsis), utilisé pour les embeddings du chatbot."
+    columns:
+      - name: movie_id
+        data_tests:
+          - unique
+          - not_null
+      - name: document_text
+        data_tests:
+          - not_null
