@@ -36,3 +36,53 @@ models:
       - name: genre_name
         data_tests:
           - not_null
+  
+  - name: stg_movie_cast
+    description: "Un acteur par film et par rôle (dernier casting connu de chaque film)."
+    columns:
+      - name: movie_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_movies')
+                field: movie_id
+      - name: person_id
+        data_tests:
+          - not_null
+      - name: person_name
+        data_tests:
+          - not_null
+  
+
+  - name: stg_movie_credits
+    description: "Dernier casting et derniers mots-clés connus de chaque film (hors films supprimés)."
+    columns:
+      - name: movie_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: stg_movie_directors
+    description: "Un réalisateur par film (un film peut en avoir plusieurs)."
+    columns:
+      - name: movie_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_movies')
+                field: movie_id
+      - name: person_name
+        data_tests:
+          - not_null
+
+  - name: stg_movie_keywords
+    description: "Un mot-clé par film."
+    columns:
+      - name: movie_id
+        data_tests:
+          - not_null
+      - name: keyword_name
+        data_tests:
+          - not_null

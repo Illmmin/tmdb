@@ -15,3 +15,12 @@ models:
       - name: movie_count
         data_tests:
           - not_null
+
+  
+  - name: dim_people
+    description: "Une ligne par personne (acteur et/ou réalisateur) avec le nombre de films."
+    columns:
+      - name: person_id
+        data_tests:
+          - unique
+          - not_null
